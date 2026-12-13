@@ -30,12 +30,7 @@ class Feed {
 	 * @return void
 	 */
 	public function init() {
-		if ( \function_exists( 'wp_get_feed_namespaces' ) ) {
-			\add_filter( 'wp_feed_namespaces', array( $this, 'add_namespace' ), 10, 2 );
-		} else {
-			// WordPress < 7.2.
-			\add_action( 'rss2_ns', array( $this, 'namespace_declaration' ) );
-		}
+		\add_filter( 'wp_feed_namespaces', array( $this, 'add_namespace' ), 10, 2 );
 		\add_action( 'rss2_head', array( $this, 'channel_elements' ) );
 		\add_action( 'rss2_item', array( $this, 'item_elements' ) );
 	}
@@ -54,17 +49,6 @@ class Feed {
 		}
 
 		return $namespaces;
-	}
-
-	/**
-	 * Declare the source: namespace on the <rss> element.
-	 *
-	 * Only used on WordPress < 7.2, which has no `wp_feed_namespaces` filter.
-	 *
-	 * @return void
-	 */
-	public function namespace_declaration() {
-		echo 'xmlns:source="' . \esc_url( self::NAMESPACE_URI ) . '"' . "\n";
 	}
 
 	/**

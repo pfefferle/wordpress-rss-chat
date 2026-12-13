@@ -5,7 +5,7 @@
  * Update URI:        https://github.com/pfefferle/wordpress-rss-chat
  * Description:        Publish WordPress posts to the rss.chat network using the native chat post format, and get the replies back as comments.
  * Version:           0.1.0
- * Requires at least: 6.4
+ * Requires at least: 7.2
  * Requires PHP:      7.4
  * Author:            Matthias Pfefferle
  * Author URI:        https://notiz.blog/

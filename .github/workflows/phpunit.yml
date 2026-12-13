@@ -36,7 +36,7 @@ jobs:
         wp-version: ['latest']
         include:
           - php-versions: '7.4'
-            wp-version: '6.4'
+            wp-version: '7.2'
           - php-versions: '8.3'
             wp-version: 'trunk'
     steps:
