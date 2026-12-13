@@ -90,6 +90,25 @@ class Test_Feed extends TestCase {
 	}
 
 	/**
+	 * The namespace is added to the RSS2 feeds only.
+	 */
+	public function test_add_namespace() {
+		$feed = new \RSS_Chat\Feed();
+
+		foreach ( array( 'rss2', 'rss2-comments' ) as $type ) {
+			$this->assertSame(
+				array( 'source' => 'https://source.scripting.com/' ),
+				$feed->add_namespace( array(), $type ),
+				$type
+			);
+		}
+
+		foreach ( array( 'rdf', 'atom', 'atom-comments' ) as $type ) {
+			$this->assertSame( array(), $feed->add_namespace( array(), $type ), $type );
+		}
+	}
+
+	/**
 	 * A chat-format item carries markdown and a comments feed pointer.
 	 */
 	public function test_chat_item_has_source_elements() {

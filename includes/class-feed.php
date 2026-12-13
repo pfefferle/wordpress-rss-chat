@@ -30,18 +30,25 @@ class Feed {
 	 * @return void
 	 */
 	public function init() {
-		\add_action( 'rss2_ns', array( $this, 'namespace_declaration' ) );
+		\add_filter( 'wp_feed_namespaces', array( $this, 'add_namespace' ), 10, 2 );
 		\add_action( 'rss2_head', array( $this, 'channel_elements' ) );
 		\add_action( 'rss2_item', array( $this, 'item_elements' ) );
 	}
 
 	/**
-	 * Declare the source: namespace on the <rss> element.
+	 * Add the source: namespace to the namespaces of the RSS2 feeds.
 	 *
-	 * @return void
+	 * @param array  $namespaces Array of namespace URIs, keyed by their prefix.
+	 * @param string $type       Type of feed.
+	 *
+	 * @return array The namespaces.
 	 */
-	public function namespace_declaration() {
-		echo 'xmlns:source="' . \esc_url( self::NAMESPACE_URI ) . '"' . "\n";
+	public function add_namespace( $namespaces, $type ) {
+		if ( \in_array( $type, array( 'rss2', 'rss2-comments' ), true ) ) {
+			$namespaces['source'] = self::NAMESPACE_URI;
+		}
+
+		return $namespaces;
 	}
 
 	/**
